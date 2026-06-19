@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Trainer A2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Fraunces:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#f7f5f0;--bg2:#eeeae2;--surface:#fff;--surface2:#f2efe8;
+  --navy:#1a2c4e;--blue:#1e56a0;--blue2:#2e72d2;
+  --accent:#e6a817;--accent2:#d4891a;
+  --text:#1a2030;--muted:#6b7897;--border:rgba(30,40,80,.10);
+  --noun-bg:#deeaf8;--noun:#1e56a0;
+  --verb-bg:#ede8fb;--verb:#7c3aed;
+  --adj-bg:#d8f5eb;--adj:#0e8f5c;
+  --r:10px;--rl:16px;--sh:0 2px 12px rgba(30,40,80,.07);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;}
+header{background:var(--surface);border-bottom:1px solid var(--border);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:60px;position:sticky;top:0;z-index:100;box-shadow:var(--sh);}
+.logo{font-family:'Fraunces',serif;font-style:italic;font-size:22px;color:var(--blue);display:flex;align-items:center;gap:10px;}
+.logo em{font-style:normal;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:400;color:var(--muted);}
+.flag{font-size:20px;}
+nav{display:flex;gap:2px;background:var(--surface);padding:0 1.5rem;border-bottom:1px solid var(--border);overflow-x:auto;}
+nav::-webkit-scrollbar{display:none;}
+.tab{padding:13px 14px;font-size:13px;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:all .2s;font-weight:500;display:flex;align-items:center;gap:6px;}
+.tab:hover{color:var(--navy);}
+.tab.active{color:var(--blue);border-bottom-color:var(--blue);}
+.tab svg{width:15px;height:15px;flex-shrink:0;}
+main{max-width:920px;margin:0 auto;padding:2rem 1.5rem;}
+.section{display:none;}
+.section.active{display:block;animation:fi .2s ease;}
+@keyframes fi{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--rl);overflow:hidden;box-shadow:var(--sh);margin-bottom:1.25rem;}
+.card-header{padding:1.1rem 1.4rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;background:var(--surface2);}
+.card-header h2{font-family:'Fraunces',serif;font-size:18px;font-weight:600;color:var(--navy);}
+.card-header .sub{font-size:12px;color:var(--muted);margin-top:2px;}
+.card-body{padding:1.4rem;}
+.btn{background:var(--blue);color:#fff;border:none;padding:10px 18px;border-radius:var(--r);font-size:14px;font-weight:500;cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;gap:6px;}
+.btn:hover{background:var(--blue2);transform:translateY(-1px);}
+.btn.secondary{background:var(--surface2);color:var(--navy);border:1px solid var(--border);}
+.btn.secondary:hover{background:#e4e0d6;}
+.btn.accent{background:var(--accent);color:#fff;}
+.btn.accent:hover{background:var(--accent2);}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none;}
+.grid{display:grid;gap:1rem;}
+.grid-2{grid-template-columns:1fr 1fr;}
+.grid-3{grid-template-columns:1fr 1fr 1fr;}
+.grid-4{grid-template-columns:repeat(4,1fr);}
+@media(max-width:700px){.grid-2,.grid-3,.grid-4{grid-template-columns:1fr 1fr;}}
+.kpi{background:var(--surface2);border-radius:var(--r);padding:14px;text-align:center;}
+.kpi .num{font-family:'Fraunces',serif;font-size:26px;font-weight:600;color:var(--blue);}
+.kpi .lbl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-top:2px;}
+.tag{display:inline-block;font-size:11px;font-weight:600;padding:3px 9px;border-radius:20px;text-transform:uppercase;letter-spacing:.3px;}
+.tag.noun{background:var(--noun-bg);color:var(--noun);}
+.tag.verb{background:var(--verb-bg);color:var(--verb);}
+.tag.adj{background:var(--adj-bg);color:var(--adj);}
+input[type=text],input[type=search]{width:100%;padding:11px 14px;border:1px solid var(--border);border-radius:var(--r);font-size:14px;font-family:inherit;background:var(--surface);}
+input[type=text]:focus,input[type=search]:focus{outline:none;border-color:var(--blue);}
+select{padding:9px 12px;border:1px solid var(--border);border-radius:var(--r);font-size:13px;font-family:inherit;background:var(--surface);color:var(--text);}
+.word-row{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--border);transition:background .15s;}
+.word-row:last-child{border-bottom:none;}
+.word-row:hover{background:var(--surface2);}
+.word-en{font-weight:600;color:var(--navy);font-size:14.5px;}
+.word-fr{color:var(--muted);font-size:13.5px;}
+.word-phon{color:var(--blue2);font-size:12px;font-style:italic;margin-left:6px;}
+.theme-pill{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:20px;background:var(--surface2);border:1px solid var(--border);font-size:13px;font-weight:500;cursor:pointer;transition:all .15s;}
+.theme-pill:hover{border-color:var(--blue);}
+.theme-pill.active{background:var(--blue);color:#fff;border-color:var(--blue);}
+.quiz-q{font-family:'Fraunces',serif;font-size:20px;font-weight:600;color:var(--navy);margin-bottom:1.2rem;line-height:1.4;}
+.quiz-opt{display:block;width:100%;text-align:left;padding:13px 16px;margin-bottom:9px;border:1.5px solid var(--border);border-radius:var(--r);background:var(--surface);font-size:14.5px;cursor:pointer;transition:all .15s;font-family:inherit;color:var(--text);}
+.quiz-opt:hover{border-color:var(--blue2);background:var(--surface2);}
+.quiz-opt.correct{border-color:var(--adj);background:var(--adj-bg);color:var(--adj);font-weight:600;}
+.quiz-opt.wrong{border-color:#d6336c;background:#fbe4ec;color:#d6336c;font-weight:600;}
+.quiz-opt.disabled{cursor:default;}
+.progress-bar{height:6px;background:var(--border);border-radius:10px;overflow:hidden;margin-bottom:1.2rem;}
+.progress-fill{height:100%;background:var(--blue);transition:width .3s;}
+.feedback{padding:12px 16px;border-radius:var(--r);font-size:13.5px;margin-top:1rem;display:none;}
+.feedback.show{display:block;animation:fi .2s ease;}
+.feedback.ok{background:var(--adj-bg);color:#0a6e47;}
+.feedback.ko{background:#fbe4ec;color:#a4144a;}
+.gram-block{margin-bottom:1.6rem;}
+.gram-block h3{font-family:'Fraunces',serif;font-size:16px;color:var(--blue);margin-bottom:.6rem;}
+.gram-table{width:100%;border-collapse:collapse;font-size:13.5px;}
+.gram-table th{text-align:left;padding:8px 10px;background:var(--surface2);color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.4px;}
+.gram-table td{padding:8px 10px;border-bottom:1px solid var(--border);}
+.gram-table tr:last-child td{border-bottom:none;}
+.note{background:#fdf3e0;border-left:3px solid var(--accent);padding:10px 14px;border-radius:0 var(--r) var(--r) 0;font-size:13px;color:#7a5414;margin:.8rem 0;}
+.empty-state{text-align:center;padding:3rem 1rem;color:var(--muted);}
+.empty-state svg{width:48px;height:48px;margin-bottom:1rem;opacity:.4;}
+.wc-card{text-align:center;padding:2rem 1.5rem;}
+.wc-word{font-family:'Fraunces',serif;font-size:28px;font-weight:600;color:var(--navy);margin-bottom:6px;}
+.wc-trans{color:var(--blue2);font-size:14px;margin-bottom:4px;}
+.wc-fr{color:var(--muted);font-size:15px;}
+footer{text-align:center;padding:2rem;color:var(--muted);font-size:12px;}
+.streak-badge{display:flex;align-items:center;gap:6px;background:var(--surface2);padding:6px 12px;border-radius:20px;font-size:13px;font-weight:600;color:var(--accent2);}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo"><span class="flag">🇬🇧</span>English Trainer <em>A2 · niveau intermédiaire</em></div>
+  <div id="streakBadge" class="streak-badge">🔥 0 jours</div>
+</header>
+
+<nav id="navTabs"></nav>
+
+<main id="mainContent"></main>
+
+<footer>English Trainer · contenu généré · usage personnel</footer>
+
+<script>
+// ===================== DATA =====================
+
+const THEMES = [
+  {id:"daily", label:"Vie quotidienne", icon:"🏠"},
+  {id:"family", label:"Famille & gens", icon:"👪"},
+  {id:"food", label:"Nourriture", icon:"🍽️"},
+  {id:"travel", label:"Voyage", icon:"✈️"},
+  {id:"work", label:"Travail", icon:"💼"},
+  {id:"time", label:"Temps & dates", icon:"🕐"},
+  {id:"shopping", label:"Achats & argent", icon:"🛍️"},
+  {id:"health", label:"Santé & corps", icon:"🩺"},
+  {id:"weather", label:"Météo & nature", icon:"🌤️"},
+  {id:"feelings", label:"Émotions", icon:"😊"}
+];
+
+// VOCAB: {en, fr, phon, type: noun/verb/adj/adv/phrase, theme}
+const VOCAB = [
+  // DAILY
+  {en:"house", fr:"maison", phon:"/haʊs/", type:"noun", theme:"daily"},
+  {en:"flat / apartment", fr:"appartement", phon:"/flæt/", type:"noun", theme:"daily"},
+  {en:"kitchen", fr:"cuisine", phon:"/ˈkɪtʃɪn/", type:"noun", theme:"daily"},
+  {en:"bedroom", fr:"chambre", phon:"/ˈbedruːm/", type:"noun", theme:"daily"},
+  {en:"bathroom", fr:"salle de bain", phon:"/ˈbɑːθruːm/", type:"noun", theme:"daily"},
+  {en:"living room", fr:"salon", phon:"/ˈlɪvɪŋ ruːm/", type:"noun", theme:"daily"},
+  {en:"garden", fr:"jardin", phon:"/ˈɡɑːdn/", type:"noun", theme:"daily"},
+  {en:"key", fr:"clé", phon:"/kiː/", type:"noun", theme:"daily"},
+  {en:"to wake up", fr:"se réveiller", phon:"/weɪk ʌp/", type:"verb", theme:"daily"},
+  {en:"to get dressed", fr:"s'habiller", phon:"/ɡet drest/", type:"verb", theme:"daily"},
+  {en:"to clean", fr:"nettoyer", phon:"/kliːn/", type:"verb", theme:"daily"},
+  {en:"to cook", fr:"cuisiner", phon:"/kʊk/", type:"verb", theme:"daily"},
+  {en:"to wash", fr:"laver", phon:"/wɒʃ/", type:"verb", theme:"daily"},
+  {en:"to rest", fr:"se reposer", phon:"/rest/", type:"verb", theme:"daily"},
+  {en:"to sleep", fr:"dormir", phon:"/sliːp/", type:"verb", theme:"daily"},
+  {en:"tired", fr:"fatigué", phon:"/ˈtaɪəd/", type:"adj", theme:"daily"},
+  {en:"clean", fr:"propre", phon:"/kliːn/", type:"adj", theme:"daily"},
+  {en:"messy", fr:"en désordre", phon:"/ˈmesi/", type:"adj", theme:"daily"},
+  {en:"comfortable", fr:"confortable", phon:"/ˈkʌmftəbl/", type:"adj", theme:"daily"},
+  {en:"neighbour", fr:"voisin", phon:"/ˈneɪbə/", type:"noun", theme:"daily"},
+
+  // FAMILY
+  {en:"mother", fr:"mère", phon:"/ˈmʌðə/", type:"noun", theme:"family"},
+  {en:"father", fr:"père", phon:"/ˈfɑːðə/", type:"noun", theme:"family"},
+  {en:"sister", fr:"sœur", phon:"/ˈsɪstə/", type:"noun", theme:"family"},
+  {en:"brother", fr:"frère", phon:"/ˈbrʌðə/", type:"noun", theme:"family"},
+  {en:"son", fr:"fils", phon:"/sʌn/", type:"noun", theme:"family"},
+  {en:"daughter", fr:"fille", phon:"/ˈdɔːtə/", type:"noun", theme:"family"},
+  {en:"wife", fr:"épouse", phon:"/waɪf/", type:"noun", theme:"family"},
+  {en:"husband", fr:"mari", phon:"/ˈhʌzbənd/", type:"noun", theme:"family"},
+  {en:"partner", fr:"partenaire / conjoint", phon:"/ˈpɑːtnə/", type:"noun", theme:"family"},
+  {en:"grandmother", fr:"grand-mère", phon:"/ˈɡrænmʌðə/", type:"noun", theme:"family"},
+  {en:"grandfather", fr:"grand-père", phon:"/ˈɡrænfɑːðə/", type:"noun", theme:"family"},
+  {en:"niece", fr:"nièce", phon:"/niːs/", type:"noun", theme:"family"},
+  {en:"nephew", fr:"nephew", phon:"/ˈnefjuː/", type:"noun", theme:"family"},
+  {en:"friend", fr:"ami", phon:"/frend/", type:"noun", theme:"family"},
+  {en:"colleague", fr:"collègue", phon:"/ˈkɒliːɡ/", type:"noun", theme:"family"},
+  {en:"to meet", fr:"rencontrer", phon:"/miːt/", type:"verb", theme:"family"},
+  {en:"to introduce", fr:"présenter (qqn)", phon:"/ˌɪntrəˈdjuːs/", type:"verb", theme:"family"},
+  {en:"to live with", fr:"vivre avec", phon:"/lɪv wɪð/", type:"verb", theme:"family"},
+  {en:"married", fr:"marié", phon:"/ˈmærɪd/", type:"adj", theme:"family"},
+  {en:"single", fr:"célibataire", phon:"/ˈsɪŋɡl/", type:"adj", theme:"family"},
+
+  // FOOD
+  {en:"bread", fr:"pain", phon:"/bred/", type:"noun", theme:"food"},
+  {en:"meat", fr:"viande", phon:"/miːt/", type:"noun", theme:"food"},
+  {en:"fish", fr:"poisson", phon:"/fɪʃ/", type:"noun", theme:"food"},
+  {en:"vegetable", fr:"légume", phon:"/ˈvedʒtəbl/", type:"noun", theme:"food"},
+  {en:"fruit", fr:"fruit", phon:"/fruːt/", type:"noun", theme:"food"},
+  {en:"cheese", fr:"fromage", phon:"/tʃiːz/", type:"noun", theme:"food"},
+  {en:"egg", fr:"œuf", phon:"/eɡ/", type:"noun", theme:"food"},
+  {en:"water", fr:"eau", phon:"/ˈwɔːtə/", type:"noun", theme:"food"},
+  {en:"coffee", fr:"café", phon:"/ˈkɒfi/", type:"noun", theme:"food"},
+  {en:"breakfast", fr:"petit-déjeuner", phon:"/ˈbrekfəst/", type:"noun", theme:"food"},
+  {en:"lunch", fr:"déjeuner", phon:"/lʌntʃ/", type:"noun", theme:"food"},
+  {en:"dinner", fr:"dîner", phon:"/ˈdɪnə/", type:"noun", theme:"food"},
+  {en:"restaurant", fr:"restaurant", phon:"/ˈrestrɒnt/", type:"noun", theme:"food"},
+  {en:"menu", fr:"menu / carte", phon:"/ˈmenjuː/", type:"noun", theme:"food"},
+  {en:"bill", fr:"addition", phon:"/bɪl/", type:"noun", theme:"food"},
+  {en:"to order", fr:"commander", phon:"/ˈɔːdə/", type:"verb", theme:"food"},
+  {en:"to taste", fr:"goûter", phon:"/teɪst/", type:"verb", theme:"food"},
+  {en:"to drink", fr:"boire", phon:"/drɪŋk/", type:"verb", theme:"food"},
+  {en:"hungry", fr:"affamé", phon:"/ˈhʌŋɡri/", type:"adj", theme:"food"},
+  {en:"thirsty", fr:"assoiffé", phon:"/ˈθɜːsti/", type:"adj", theme:"food"},
+  {en:"delicious", fr:"délicieux", phon:"/dɪˈlɪʃəs/", type:"adj", theme:"food"},
+  {en:"spicy", fr:"épicé", phon:"/ˈspaɪsi/", type:"adj", theme:"food"},
+
+  // TRAVEL
+  {en:"airport", fr:"aéroport", phon:"/ˈeəpɔːt/", type:"noun", theme:"travel"},
+  {en:"train station", fr:"gare", phon:"/treɪn ˈsteɪʃn/", type:"noun", theme:"travel"},
+  {en:"ticket", fr:"billet", phon:"/ˈtɪkɪt/", type:"noun", theme:"travel"},
+  {en:"luggage", fr:"bagages", phon:"/ˈlʌɡɪdʒ/", type:"noun", theme:"travel"},
+  {en:"passport", fr:"passeport", phon:"/ˈpɑːspɔːt/", type:"noun", theme:"travel"},
+  {en:"map", fr:"carte / plan", phon:"/mæp/", type:"noun", theme:"travel"},
+  {en:"hotel", fr:"hôtel", phon:"/həʊˈtel/", type:"noun", theme:"travel"},
+  {en:"road", fr:"route", phon:"/rəʊd/", type:"noun", theme:"travel"},
+  {en:"flight", fr:"vol", phon:"/flaɪt/", type:"noun", theme:"travel"},
+  {en:"delay", fr:"retard", phon:"/dɪˈleɪ/", type:"noun", theme:"travel"},
+  {en:"to travel", fr:"voyager", phon:"/ˈtrævl/", type:"verb", theme:"travel"},
+  {en:"to book", fr:"réserver", phon:"/bʊk/", type:"verb", theme:"travel"},
+  {en:"to arrive", fr:"arriver", phon:"/əˈraɪv/", type:"verb", theme:"travel"},
+  {en:"to depart", fr:"partir", phon:"/dɪˈpɑːt/", type:"verb", theme:"travel"},
+  {en:"to drive", fr:"conduire", phon:"/draɪv/", type:"verb", theme:"travel"},
+  {en:"to fly", fr:"voler / prendre l'avion", phon:"/flaɪ/", type:"verb", theme:"travel"},
+  {en:"abroad", fr:"à l'étranger", phon:"/əˈbrɔːd/", type:"adv", theme:"travel"},
+  {en:"far", fr:"loin", phon:"/fɑː/", type:"adv", theme:"travel"},
+  {en:"near", fr:"proche", phon:"/nɪə/", type:"adv", theme:"travel"},
+  {en:"How do I get to...?", fr:"Comment je me rends à... ?", phon:"", type:"phrase", theme:"travel"},
+  {en:"Where is the nearest...?", fr:"Où est le plus proche... ?", phon:"", type:"phrase", theme:"travel"},
+
+  // WORK
+  {en:"job", fr:"emploi", phon:"/dʒɒb/", type:"noun", theme:"work"},
+  {en:"company", fr:"entreprise", phon:"/ˈkʌmpəni/", type:"noun", theme:"work"},
+  {en:"manager", fr:"responsable / manager", phon:"/ˈmænɪdʒə/", type:"noun", theme:"work"},
+  {en:"employee", fr:"employé", phon:"/ɪmˈplɔɪiː/", type:"noun", theme:"work"},
+  {en:"meeting", fr:"réunion", phon:"/ˈmiːtɪŋ/", type:"noun", theme:"work"},
+  {en:"email", fr:"e-mail", phon:"/ˈiːmeɪl/", type:"noun", theme:"work"},
+  {en:"deadline", fr:"échéance", phon:"/ˈdedlaɪn/", type:"noun", theme:"work"},
+  {en:"customer / client", fr:"client", phon:"/ˈkʌstəmə/", type:"noun", theme:"work"},
+  {en:"salary", fr:"salaire", phon:"/ˈsæləri/", type:"noun", theme:"work"},
+  {en:"to work", fr:"travailler", phon:"/wɜːk/", type:"verb", theme:"work"},
+  {en:"to call", fr:"appeler", phon:"/kɔːl/", type:"verb", theme:"work"},
+  {en:"to send", fr:"envoyer", phon:"/send/", type:"verb", theme:"work"},
+  {en:"to organize", fr:"organiser", phon:"/ˈɔːɡənaɪz/", type:"verb", theme:"work"},
+  {en:"to finish", fr:"terminer", phon:"/ˈfɪnɪʃ/", type:"verb", theme:"work"},
+  {en:"to start", fr:"commencer", phon:"/stɑːt/", type:"verb", theme:"work"},
+  {en:"busy", fr:"occupé", phon:"/ˈbɪzi/", type:"adj", theme:"work"},
+  {en:"available", fr:"disponible", phon:"/əˈveɪləbl/", type:"adj", theme:"work"},
+  {en:"on time", fr:"à l'heure", phon:"/ɒn taɪm/", type:"phrase", theme:"work"},
+  {en:"I'll get back to you", fr:"Je vous recontacte", phon:"", type:"phrase", theme:"work"},
+
+  // TIME
+  {en:"today", fr:"aujourd'hui", phon:"/təˈdeɪ/", type:"adv", theme:"time"},
+  {en:"tomorrow", fr:"demain", phon:"/təˈmɒrəʊ/", type:"adv", theme:"time"},
+  {en:"yesterday", fr:"hier", phon:"/ˈjestədeɪ/", type:"adv", theme:"time"},
+  {en:"week", fr:"semaine", phon:"/wiːk/", type:"noun", theme:"time"},
+  {en:"month", fr:"mois", phon:"/mʌnθ/", type:"noun", theme:"time"},
+  {en:"year", fr:"année", phon:"/jɪə/", type:"noun", theme:"time"},
+  {en:"morning", fr:"matin", phon:"/ˈmɔːnɪŋ/", type:"noun", theme:"time"},
+  {en:"afternoon", fr:"après-midi", phon:"/ˌɑːftəˈnuːn/", type:"noun", theme:"time"},
+  {en:"evening", fr:"soir", phon:"/ˈiːvnɪŋ/", type:"noun", theme:"time"},
+  {en:"often", fr:"souvent", phon:"/ˈɒfn/", type:"adv", theme:"time"},
+  {en:"sometimes", fr:"parfois", phon:"/ˈsʌmtaɪmz/", type:"adv", theme:"time"},
+  {en:"never", fr:"jamais", phon:"/ˈnevə/", type:"adv", theme:"time"},
+  {en:"always", fr:"toujours", phon:"/ˈɔːlweɪz/", type:"adv", theme:"time"},
+  {en:"early", fr:"tôt", phon:"/ˈɜːli/", type:"adv", theme:"time"},
+  {en:"late", fr:"tard / en retard", phon:"/leɪt/", type:"adv", theme:"time"},
+  {en:"soon", fr:"bientôt", phon:"/suːn/", type:"adv", theme:"time"},
+
+  // SHOPPING
+  {en:"shop / store", fr:"magasin", phon:"/ʃɒp/", type:"noun", theme:"shopping"},
+  {en:"price", fr:"prix", phon:"/praɪs/", type:"noun", theme:"shopping"},
+  {en:"money", fr:"argent", phon:"/ˈmʌni/", type:"noun", theme:"shopping"},
+  {en:"discount", fr:"réduction", phon:"/ˈdɪskaʊnt/", type:"noun", theme:"shopping"},
+  {en:"receipt", fr:"reçu / ticket", phon:"/rɪˈsiːt/", type:"noun", theme:"shopping"},
+  {en:"size", fr:"taille", phon:"/saɪz/", type:"noun", theme:"shopping"},
+  {en:"to buy", fr:"acheter", phon:"/baɪ/", type:"verb", theme:"shopping"},
+  {en:"to sell", fr:"vendre", phon:"/sel/", type:"verb", theme:"shopping"},
+  {en:"to pay", fr:"payer", phon:"/peɪ/", type:"verb", theme:"shopping"},
+  {en:"to cost", fr:"coûter", phon:"/kɒst/", type:"verb", theme:"shopping"},
+  {en:"expensive", fr:"cher", phon:"/ɪkˈspensɪv/", type:"adj", theme:"shopping"},
+  {en:"cheap", fr:"bon marché", phon:"/tʃiːp/", type:"adj", theme:"shopping"},
+  {en:"How much is it?", fr:"Combien ça coûte ?", phon:"", type:"phrase", theme:"shopping"},
+
+  // HEALTH
+  {en:"head", fr:"tête", phon:"/hed/", type:"noun", theme:"health"},
+  {en:"hand", fr:"main", phon:"/hænd/", type:"noun", theme:"health"},
+  {en:"leg", fr:"jambe", phon:"/leɡ/", type:"noun", theme:"health"},
+  {en:"back", fr:"dos", phon:"/bæk/", type:"noun", theme:"health"},
+  {en:"stomach", fr:"estomac / ventre", phon:"/ˈstʌmək/", type:"noun", theme:"health"},
+  {en:"doctor", fr:"médecin", phon:"/ˈdɒktə/", type:"noun", theme:"health"},
+  {en:"medicine", fr:"médicament", phon:"/ˈmedsɪn/", type:"noun", theme:"health"},
+  {en:"pain", fr:"douleur", phon:"/peɪn/", type:"noun", theme:"health"},
+  {en:"to feel", fr:"se sentir", phon:"/fiːl/", type:"verb", theme:"health"},
+  {en:"to hurt", fr:"faire mal", phon:"/hɜːt/", type:"verb", theme:"health"},
+  {en:"sick / ill", fr:"malade", phon:"/sɪk/", type:"adj", theme:"health"},
+  {en:"healthy", fr:"en bonne santé", phon:"/ˈhelθi/", type:"adj", theme:"health"},
+  {en:"I don't feel well", fr:"Je ne me sens pas bien", phon:"", type:"phrase", theme:"health"},
+
+  // WEATHER
+  {en:"sun", fr:"soleil", phon:"/sʌn/", type:"noun", theme:"weather"},
+  {en:"rain", fr:"pluie", phon:"/reɪn/", type:"noun", theme:"weather"},
+  {en:"wind", fr:"vent", phon:"/wɪnd/", type:"noun", theme:"weather"},
+  {en:"snow", fr:"neige", phon:"/snəʊ/", type:"noun", theme:"weather"},
+  {en:"cloud", fr:"nuage", phon:"/klaʊd/", type:"noun", theme:"weather"},
+  {en:"sky", fr:"ciel", phon:"/skaɪ/", type:"noun", theme:"weather"},
+  {en:"temperature", fr:"température", phon:"/ˈtemprətʃə/", type:"noun", theme:"weather"},
+  {en:"hot", fr:"chaud", phon:"/hɒt/", type:"adj", theme:"weather"},
+  {en:"cold", fr:"froid", phon:"/kəʊld/", type:"adj", theme:"weather"},
+  {en:"warm", fr:"tiède / chaud", phon:"/wɔːm/", type:"adj", theme:"weather"},
+  {en:"sunny", fr:"ensoleillé", phon:"/ˈsʌni/", type:"adj", theme:"weather"},
+  {en:"cloudy", fr:"nuageux", phon:"/ˈklaʊdi/", type:"adj", theme:"weather"},
+  {en:"to rain", fr:"pleuvoir", phon:"/reɪn/", type:"verb", theme:"weather"},
+
+  // FEELINGS
+  {en:"happy", fr:"heureux", phon:"/ˈhæpi/", type:"adj", theme:"feelings"},
+  {en:"sad", fr:"triste", phon:"/sæd/", type:"adj", theme:"feelings"},
+  {en:"angry", fr:"en colère", phon:"/ˈæŋɡri/", type:"adj", theme:"feelings"},
+  {en:"worried", fr:"inquiet", phon:"/ˈwʌrid/", type:"adj", theme:"feelings"},
+  {en:"surprised", fr:"surpris", phon:"/səˈpraɪzd/", type:"adj", theme:"feelings"},
+  {en:"excited", fr:"enthousiaste", phon:"/ɪkˈsaɪtɪd/", type:"adj", theme:"feelings"},
+  {en:"bored", fr:"ennuyé", phon:"/bɔːd/", type:"adj", theme:"feelings"},
+  {en:"afraid", fr:"effrayé", phon:"/əˈfreɪd/", type:"adj", theme:"feelings"},
+  {en:"proud", fr:"fier", phon:"/praʊd/", type:"adj", theme:"feelings"},
+  {en:"to love", fr:"aimer (amour)", phon:"/lʌv/", type:"verb", theme:"feelings"},
+  {en:"to like", fr:"aimer (apprécier)", phon:"/laɪk/", type:"verb", theme:"feelings"},
+  {en:"to hate", fr:"détester", phon:"/heɪt/", type:"verb", theme:"feelings"},
+  {en:"to hope", fr:"espérer", phon:"/həʊp/", type:"verb", theme:"feelings"}
+];
+
+// GRAMMAR A2 topics
+const GRAMMAR = [
+  {
+    title:"Present Simple",
+    note:"Pour les habitudes, faits généraux, vérités. Ajout de -s/-es à la 3e pers. du singulier.",
+    rows:[
+      ["I / you / we / they","work","I work every day."],
+      ["he / she / it","works","She works in Paris."],
+      ["négatif","don't / doesn't + verbe","I don't work on Sunday."],
+      ["question","Do / Does + sujet + verbe","Does he speak English?"]
+    ]
+  },
+  {
+    title:"Present Continuous",
+    note:"Action en cours maintenant, ou prévue dans un futur proche. am/is/are + verbe-ing.",
+    rows:[
+      ["I","am working","I am working right now."],
+      ["he/she/it","is working","She is working today."],
+      ["you/we/they","are working","They are working this week."],
+      ["négatif","am/is/are + not","I am not working now."]
+    ]
+  },
+  {
+    title:"Past Simple",
+    note:"Action terminée dans le passé, à un moment précis. Verbes réguliers: + ed. Irréguliers: forme à apprendre.",
+    rows:[
+      ["régulier","work → worked","I worked yesterday."],
+      ["irrégulier","go → went","She went to London."],
+      ["irrégulier","have → had","We had a meeting."],
+      ["négatif","didn't + verbe (base)","I didn't see him."],
+      ["question","Did + sujet + verbe (base)","Did you call her?"]
+    ]
+  },
+  {
+    title:"Present Perfect",
+    note:"Lien entre passé et présent : expérience de vie, action récente sans moment précis. have/has + participe passé.",
+    rows:[
+      ["I/you/we/they","have done","I have done it already."],
+      ["he/she/it","has done","She has finished her work."],
+      ["négatif","haven't / hasn't","I haven't seen that film."],
+      ["avec ever/never","Have you ever been to...?","Have you ever been to the UK?"]
+    ]
+  },
+  {
+    title:"Futur : will / going to",
+    note:"will = décision spontanée ou prédiction. going to = intention déjà prévue.",
+    rows:[
+      ["will","will + verbe (base)","I will call you tomorrow."],
+      ["going to","am/is/are + going to + verbe","I am going to visit my family."],
+      ["négatif","won't / not going to","I won't be late."]
+    ]
+  },
+  {
+    title:"Comparatifs et superlatifs",
+    note:"Adjectifs courts : +er / +est. Adjectifs longs : more... than / the most...",
+    rows:[
+      ["court","big → bigger → the biggest","This city is bigger than mine."],
+      ["long","expensive → more expensive → the most expensive","It's more expensive than I thought."],
+      ["irrégulier","good → better → the best","This is better than the last one."]
+    ]
+  },
+  {
+    title:"Modaux : can, must, should",
+    note:"can = capacité/permission. must = obligation forte. should = conseil.",
+    rows:[
+      ["can","capacité / permission","I can speak French."],
+      ["must","obligation","You must wear a seatbelt."],
+      ["should","conseil","You should rest."],
+      ["négatif","can't / mustn't / shouldn't","You mustn't smoke here."]
+    ]
+  },
+  {
+    title:"Articles a / an / the",
+    note:"a/an = un élément non précis (an devant voyelle). the = chose précise, déjà connue.",
+    rows:[
+      ["a","consonne","a car, a house"],
+      ["an","voyelle (son)","an apple, an hour"],
+      ["the","chose précise","the car I bought yesterday"]
+    ]
+  },
+  {
+    title:"Prépositions de lieu et temps",
+    note:"in / on / at sont les plus fréquentes et souvent piégeuses pour les francophones.",
+    rows:[
+      ["in","mois, année, ville, pays","in June, in Paris"],
+      ["on","jour, date","on Monday, on 5th May"],
+      ["at","heure précise, lieu précis","at 9am, at the station"]
+    ]
+  }
+];
+
+// PHRASES for conversation practice
+const PHRASES = [
+  {en:"Hello, how are you?", fr:"Bonjour, comment vas-tu ?"},
+  {en:"Nice to meet you.", fr:"Ravi de vous rencontrer."},
+  {en:"Can you help me, please?", fr:"Pouvez-vous m'aider, s'il vous plaît ?"},
+  {en:"I'm sorry, I don't understand.", fr:"Désolé, je ne comprends pas."},
+  {en:"Could you repeat that, please?", fr:"Pourriez-vous répéter, s'il vous plaît ?"},
+  {en:"What does that mean?", fr:"Qu'est-ce que ça veut dire ?"},
+  {en:"I think so.", fr:"Je pense que oui."},
+  {en:"I'm not sure.", fr:"Je ne suis pas sûr."},
+  {en:"See you later!", fr:"À plus tard !"},
+  {en:"Have a good day!", fr:"Bonne journée !"},
+  {en:"What time is it?", fr:"Quelle heure est-il ?"},
+  {en:"Where is the toilet?", fr:"Où sont les toilettes ?"},
+  {en:"I'd like a coffee, please.", fr:"Je voudrais un café, s'il vous plaît."},
+  {en:"How much does it cost?", fr:"Combien ça coûte ?"},
+  {en:"I'm looking forward to it.", fr:"J'attends ça avec impatience."},
+  {en:"It doesn't matter.", fr:"Ce n'est pas grave / ça n'a pas d'importance."},
+  {en:"Let me check.", fr:"Laissez-moi vérifier."},
+  {en:"I'll be there in five minutes.", fr:"J'y serai dans cinq minutes."},
+  {en:"Can I have the bill, please?", fr:"Puis-je avoir l'addition, s'il vous plaît ?"},
+  {en:"What do you do for a living?", fr:"Que faites-vous dans la vie ?"}
+];
+
+
+// ===================== APP LOGIC =====================
+
+const STORAGE_KEY = "english_trainer_v1";
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch(e) {}
+  return { mistakes:{}, seen:{}, lastDay:null, streak:0, totalQuizzes:0, history:[] };
+}
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(STATE)); } catch(e) {}
+}
+
+let STATE = loadState();
+let currentTab = "home";
+let currentTheme = "all";
+let quizState = null;
+
+const TABS = [
+  {id:"home", label:"Accueil", icon:"🏠"},
+  {id:"vocab", label:"Vocabulaire", icon:"📖"},
+  {id:"grammar", label:"Grammaire", icon:"📐"},
+  {id:"phrases", label:"Phrases", icon:"💬"},
+  {id:"quiz", label:"Quiz du jour", icon:"🎯"},
+  {id:"freeplay", label:"Entraînement libre", icon:"🔄"},
+  {id:"wc", label:"Mode WC", icon:"🚽"}
+];
+
+function todayKey() {
+  const d = new Date();
+  return d.getFullYear() + "-" + (d.getMonth()+1) + "-" + d.getDate();
+}
+
+function updateStreak() {
+  const today = todayKey();
+  if (STATE.lastDay === today) return;
+  const y = new Date();
+  y.setDate(y.getDate()-1);
+  const yKey = y.getFullYear() + "-" + (y.getMonth()+1) + "-" + y.getDate();
+  if (STATE.lastDay === yKey) {
+    STATE.streak = (STATE.streak||0) + 1;
+  } else if (STATE.lastDay !== today) {
+    STATE.streak = 1;
+  }
+  STATE.lastDay = today;
+  saveState();
+}
+
+function renderStreakBadge() {
+  document.getElementById("streakBadge").textContent = "🔥 " + (STATE.streak||0) + " jours";
+}
+
+function renderNav() {
+  const nav = document.getElementById("navTabs");
+  nav.innerHTML = "";
+  TABS.forEach(t => {
+    const el = document.createElement("div");
+    el.className = "tab" + (t.id === currentTab ? " active" : "");
+    el.textContent = t.icon + " " + t.label;
+    el.addEventListener("click", () => { currentTab = t.id; render(); });
+    nav.appendChild(el);
+  });
+}
+
+function el(tag, cls, html) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (html !== undefined) e.innerHTML = html;
+  return e;
+}
+
+// ---------- HOME ----------
+function renderHome(main) {
+  const card = el("div","card");
+  const header = el("div","card-header","<h2>Bienvenue 👋</h2><div class='sub'>Ton tableau de bord d'apprentissage</div>");
+  card.appendChild(header);
+  const body = el("div","card-body");
+  const grid = el("div","grid grid-4");
+  const totalWords = VOCAB.length;
+  const seenCount = Object.keys(STATE.seen||{}).length;
+  const mistakeCount = Object.keys(STATE.mistakes||{}).length;
+  grid.appendChild(el("div","kpi","<div class='num'>"+totalWords+"</div><div class='lbl'>Mots dispo</div>"));
+  grid.appendChild(el("div","kpi","<div class='num'>"+seenCount+"</div><div class='lbl'>Mots vus</div>"));
+  grid.appendChild(el("div","kpi","<div class='num'>"+mistakeCount+"</div><div class='lbl'>À revoir</div>"));
+  grid.appendChild(el("div","kpi","<div class='num'>"+(STATE.totalQuizzes||0)+"</div><div class='lbl'>Quiz faits</div>"));
+  body.appendChild(grid);
+  card.appendChild(body);
+  main.appendChild(card);
+
+  const card2 = el("div","card");
+  card2.appendChild(el("div","card-header","<h2>Par où commencer ?</h2>"));
+  const body2 = el("div","card-body");
+  const desc = el("div","",
+    "<p style='margin-bottom:1rem;color:var(--muted);font-size:14px;line-height:1.6;'>" +
+    "Niveau A2 : vie quotidienne, famille, nourriture, voyage, travail. " +
+    "Fais le <b>Quiz du jour</b> pour réviser intelligemment (les mots ratés reviennent plus souvent), " +
+    "ou explore le <b>Vocabulaire</b> par thème.</p>"
+  );
+  body2.appendChild(desc);
+  const btnRow = el("div","");
+  btnRow.style.display = "flex";
+  btnRow.style.gap = "10px";
+  btnRow.style.flexWrap = "wrap";
+  const b1 = el("button","btn","🎯 Lancer le quiz du jour");
+  b1.addEventListener("click", () => { currentTab="quiz"; render(); });
+  const b2 = el("button","btn secondary","📖 Explorer le vocabulaire");
+  b2.addEventListener("click", () => { currentTab="vocab"; render(); });
+  btnRow.appendChild(b1);
+  btnRow.appendChild(b2);
+  body2.appendChild(btnRow);
+  card2.appendChild(body2);
+  main.appendChild(card2);
+}
+
+// ---------- VOCAB ----------
+function renderVocab(main) {
+  const card = el("div","card");
+  card.appendChild(el("div","card-header","<h2>Vocabulaire</h2><div class='sub'>"+VOCAB.length+" mots A2</div>"));
+  const body = el("div","card-body");
+
+  const search = el("input","");
+  search.type = "search";
+  search.placeholder = "Rechercher un mot (anglais ou français)...";
+  search.style.marginBottom = "1rem";
+  body.appendChild(search);
+
+  const pillRow = el("div","");
+  pillRow.style.display = "flex";
+  pillRow.style.gap = "8px";
+  pillRow.style.flexWrap = "wrap";
+  pillRow.style.marginBottom = "1.2rem";
+
+  const allPill = el("div","theme-pill" + (currentTheme==="all" ? " active":""), "🗂️ Tous");
+  allPill.addEventListener("click", () => { currentTheme="all"; render(); });
+  pillRow.appendChild(allPill);
+
+  THEMES.forEach(th => {
+    const p = el("div","theme-pill" + (currentTheme===th.id ? " active":""), th.icon+" "+th.label);
+    p.addEventListener("click", () => { currentTheme = th.id; render(); });
+    pillRow.appendChild(p);
+  });
+  body.appendChild(pillRow);
+
+  const listWrap = el("div","card");
+  listWrap.style.boxShadow = "none";
+  listWrap.style.border = "1px solid var(--border)";
+  const listBody = el("div","");
+  listWrap.appendChild(listBody);
+  body.appendChild(listWrap);
+
+  function renderList(filterText) {
+    listBody.innerHTML = "";
+    let items = VOCAB.filter(w => currentTheme === "all" || w.theme === currentTheme);
+    if (filterText) {
+      const f = filterText.toLowerCase();
+      items = items.filter(w => w.en.toLowerCase().includes(f) || w.fr.toLowerCase().includes(f));
+    }
+    if (items.length === 0) {
+      listBody.appendChild(el("div","empty-state","Aucun mot trouvé."));
+      return;
+    }
+    items.forEach(w => {
+      const row = el("div","word-row");
+      const left = el("div","");
+      left.innerHTML = "<span class='word-en'>"+w.en+"</span>" +
+        (w.phon ? "<span class='word-phon'>"+w.phon+"</span>" : "") +
+        "<br><span class='word-fr'>"+w.fr+"</span>";
+      const right = el("span","tag "+(w.type==="noun"?"noun":w.type==="verb"?"verb":"adj"), w.type);
+      row.appendChild(left);
+      row.appendChild(right);
+      listBody.appendChild(row);
+      STATE.seen[w.en] = true;
+    });
+    saveState();
+  }
+  renderList("");
+  search.addEventListener("input", () => renderList(search.value));
+
+  card.appendChild(body);
+  main.appendChild(card);
+}
+
+// ---------- GRAMMAR ----------
+function renderGrammar(main) {
+  const card = el("div","card");
+  card.appendChild(el("div","card-header","<h2>Grammaire A2</h2><div class='sub'>"+GRAMMAR.length+" points clés</div>"));
+  const body = el("div","card-body");
+  GRAMMAR.forEach(g => {
+    const block = el("div","gram-block");
+    block.appendChild(el("h3","",g.title));
+    block.appendChild(el("div","note",g.note));
+    const table = el("table","gram-table");
+    const thead = el("thead","","<tr><th>Cas</th><th>Forme</th><th>Exemple</th></tr>");
+    table.appendChild(thead);
+    const tbody = el("tbody","");
+    g.rows.forEach(r => {
+      const tr = el("tr","","<td>"+r[0]+"</td><td>"+r[1]+"</td><td><i>"+r[2]+"</i></td>");
+      tbody.appendChild(tr);
+    });
+    table.appendChild(tbody);
+    block.appendChild(table);
+    body.appendChild(block);
+  });
+  card.appendChild(body);
+  main.appendChild(card);
+}
+
+// ---------- PHRASES ----------
+function renderPhrases(main) {
+  const card = el("div","card");
+  card.appendChild(el("div","card-header","<h2>Phrases utiles</h2><div class='sub'>Pour les conversations courantes</div>"));
+  const body = el("div","card-body");
+  const listWrap = el("div","card");
+  listWrap.style.boxShadow = "none";
+  listWrap.style.border = "1px solid var(--border)";
+  PHRASES.forEach(p => {
+    const row = el("div","word-row");
+    row.innerHTML = "<div><span class='word-en'>"+p.en+"</span><br><span class='word-fr'>"+p.fr+"</span></div>";
+    listWrap.appendChild(row);
+  });
+  body.appendChild(listWrap);
+  card.appendChild(body);
+  main.appendChild(card);
+}
+
+// ---------- QUIZ (spaced repetition) ----------
+function pickQuizWords(n) {
+  const mistakeWords = Object.keys(STATE.mistakes||{});
+  const dayCount = STATE.totalQuizzes||0;
+  let pool = [];
+
+  // From day 4: recycle mistakes. From day 10: prioritize weak items.
+  if (dayCount >= 3 && mistakeWords.length > 0) {
+    const weak = VOCAB.filter(w => mistakeWords.includes(w.en));
+    const weight = dayCount >= 9 ? 0.6 : 0.3;
+    const weakCount = Math.min(weak.length, Math.round(n * weight));
+    pool = pool.concat(shuffle(weak).slice(0, weakCount));
+  }
+  const remaining = n - pool.length;
+  const usedEn = pool.map(w => w.en);
+  const fresh = shuffle(VOCAB.filter(w => !usedEn.includes(w.en) && w.phon !== undefined));
+  pool = pool.concat(fresh.slice(0, remaining));
+  return shuffle(pool).slice(0, n);
+}
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+function makeQuizQuestion(word) {
+  const direction = Math.random() < 0.5 ? "en-fr" : "fr-en";
+  const correct = direction === "en-fr" ? word.fr : word.en;
+  let distractors = shuffle(VOCAB.filter(w => w.en !== word.en && w.type === word.type));
+  if (distractors.length < 3) distractors = shuffle(VOCAB.filter(w => w.en !== word.en));
+  const wrongOpts = distractors.slice(0,3).map(w => direction === "en-fr" ? w.fr : w.en);
+  const options = shuffle([correct].concat(wrongOpts));
+  return {
+    word: word,
+    direction: direction,
+    question: direction === "en-fr" ? "Que veut dire : \"" + word.en + "\" ?" : "Comment dit-on en anglais : \"" + word.fr + "\" ?",
+    correct: correct,
+    options: options
+  };
+}
+
+function renderQuiz(main) {
+  if (!quizState) {
+    const words = pickQuizWords(5);
+    quizState = {
+      questions: words.map(makeQuizQuestion),
+      index: 0,
+      score: 0,
+      answered: false
+    };
+  }
+  const card = el("div","card");
+  card.appendChild(el("div","card-header","<h2>Quiz du jour</h2><div class='sub'>5 questions · révision intelligente</div>"));
+  const body = el("div","card-body");
+
+  if (quizState.index >= quizState.questions.length) {
+    STATE.totalQuizzes = (STATE.totalQuizzes||0) + 1;
+    updateStreak();
+    saveState();
+    body.appendChild(el("div","empty-state",
+      "<div style='font-size:40px;margin-bottom:1rem;'>🎉</div>" +
+      "<div style='font-size:18px;color:var(--navy);font-weight:600;margin-bottom:.5rem;'>Quiz terminé !</div>" +
+      "<div>Score : " + quizState.score + " / " + quizState.questions.length + "</div>"
+    ));
+    const btn = el("button","btn accent","Relancer un quiz");
+    btn.style.marginTop = "1rem";
+    btn.addEventListener("click", () => { quizState = null; render(); });
+    body.appendChild(btn);
+    card.appendChild(body);
+    main.appendChild(card);
+    return;
+  }
+
+  const progress = el("div","progress-bar");
+  const fill = el("div","progress-fill");
+  fill.style.width = Math.round((quizState.index/quizState.questions.length)*100) + "%";
+  progress.appendChild(fill);
+  body.appendChild(progress);
+
+  const q = quizState.questions[quizState.index];
+  body.appendChild(el("div","quiz-q", q.question));
+
+  const optsWrap = el("div","");
+  q.options.forEach(opt => {
+    const b = el("button","quiz-opt", opt);
+    b.addEventListener("click", () => handleAnswer(b, opt, q, optsWrap, body));
+    optsWrap.appendChild(b);
+  });
+  body.appendChild(optsWrap);
+
+  const feedback = el("div","feedback");
+  feedback.id = "quizFeedback";
+  body.appendChild(feedback);
+
+  card.appendChild(body);
+  main.appendChild(card);
+}
+
+function handleAnswer(btnEl, chosen, q, optsWrap, body) {
+  if (quizState.answered) return;
+  quizState.answered = true;
+  const isCorrect = chosen === q.correct;
+  Array.from(optsWrap.children).forEach(b => {
+    b.classList.add("disabled");
+    if (b.textContent === q.correct) b.classList.add("correct");
+    else if (b === btnEl) b.classList.add("wrong");
+  });
+  if (isCorrect) {
+    quizState.score++;
+    delete STATE.mistakes[q.word.en];
+  } else {
+    STATE.mistakes[q.word.en] = (STATE.mistakes[q.word.en]||0) + 1;
+  }
+  saveState();
+  const fb = document.getElementById("quizFeedback");
+  fb.className = "feedback show " + (isCorrect ? "ok" : "ko");
+  fb.textContent = isCorrect ? "✅ Correct !" : "❌ Réponse correcte : " + q.correct;
+
+  const nextBtn = el("button","btn","Suivant →");
+  nextBtn.style.marginTop = "1rem";
+  nextBtn.addEventListener("click", () => { quizState.index++; quizState.answered=false; render(); });
+  body.appendChild(nextBtn);
+}
+
+// ---------- FREE PLAY ----------
+function renderFreeplay(main) {
+  const card = el("div","card");
+  card.appendChild(el("div","card-header","<h2>Entraînement libre</h2><div class='sub'>Autant de questions que tu veux, par thème</div>"));
+  const body = el("div","card-body");
+
+  const pillRow = el("div","");
+  pillRow.style.display = "flex";
+  pillRow.style.gap = "8px";
+  pillRow.style.flexWrap = "wrap";
+  pillRow.style.marginBottom = "1.2rem";
+  const allPill = el("div","theme-pill" + (currentTheme==="all" ? " active":""), "🗂️ Tous");
+  allPill.addEventListener("click", () => { currentTheme="all"; quizState=null; render(); });
+  pillRow.appendChild(allPill);
+  THEMES.forEach(th => {
+    const p = el("div","theme-pill" + (currentTheme===th.id ? " active":""), th.icon+" "+th.label);
+    p.addEventListener("click", () => { currentTheme = th.id; quizState=null; render(); });
+    pillRow.appendChild(p);
+  });
+  body.appendChild(pillRow);
+
+  if (!quizState || quizState.mode !== "freeplay") {
+    const pool = VOCAB.filter(w => currentTheme === "all" || w.theme === currentTheme);
+    if (pool.length < 4) {
+      body.appendChild(el("div","empty-state","Pas assez de mots dans ce thème."));
+      card.appendChild(body);
+      main.appendChild(card);
+      return;
+    }
+    quizState = { mode:"freeplay", q: makeQuizQuestion(shuffle(pool)[0]), answered:false, score:0, total:0 };
+  }
+
+  body.appendChild(el("div","quiz-q", quizState.q.question));
+  const optsWrap = el("div","");
+  quizState.q.options.forEach(opt => {
+    const b = el("button","quiz-opt", opt);
+    b.addEventListener("click", () => handleFreeplayAnswer(b, opt, optsWrap, body));
+    optsWrap.appendChild(b);
+  });
+  body.appendChild(optsWrap);
+  const feedback = el("div","feedback");
+  feedback.id = "freeplayFeedback";
+  body.appendChild(feedback);
+
+  const scoreEl = el("div","");
+  scoreEl.style.marginTop = "1rem";
+  scoreEl.style.fontSize = "13px";
+  scoreEl.style.color = "var(--muted)";
+  scoreEl.textContent = "Score de la session : " + quizState.score + " / " + quizState.total;
+  body.appendChild(scoreEl);
+
+  card.appendChild(body);
+  main.appendChild(card);
+}
+
+function handleFreeplayAnswer(btnEl, chosen, optsWrap, body) {
+  if (quizState.answered) return;
+  quizState.answered = true;
+  const q = quizState.q;
+  const isCorrect = chosen === q.correct;
+  Array.from(optsWrap.children).forEach(b => {
+    b.classList.add("disabled");
+    if (b.textContent === q.correct) b.classList.add("correct");
+    else if (b === btnEl) b.classList.add("wrong");
+  });
+  quizState.total++;
+  if (isCorrect) {
+    quizState.score++;
+    delete STATE.mistakes[q.word.en];
+  } else {
+    STATE.mistakes[q.word.en] = (STATE.mistakes[q.word.en]||0) + 1;
+  }
+  saveState();
+  const fb = document.getElementById("freeplayFeedback");
+  fb.className = "feedback show " + (isCorrect ? "ok" : "ko");
+  fb.textContent = isCorrect ? "✅ Correct !" : "❌ Réponse correcte : " + q.correct;
+
+  const nextBtn = el("button","btn","Suivant →");
+  nextBtn.style.marginTop = "1rem";
+  nextBtn.addEventListener("click", () => {
+    const pool = VOCAB.filter(w => currentTheme === "all" || w.theme === currentTheme);
+    quizState.q = makeQuizQuestion(shuffle(pool)[0]);
+    quizState.answered = false;
+    render();
+  });
+  body.appendChild(nextBtn);
+}
+
+// ---------- WC MODE ----------
+let wcLastWords = [];
+function renderWC(main) {
+  const card = el("div","card");
+  card.appendChild(el("div","card-header","<h2>Mode WC 🚽</h2><div class='sub'>5 mots éclair, sans prise de tête</div>"));
+  const body = el("div","card-body");
+
+  let pool = VOCAB.filter(w => !wcLastWords.includes(w.en));
+  if (pool.length < 5) { wcLastWords = []; pool = VOCAB.slice(); }
+  const picks = shuffle(pool).slice(0,5);
+  wcLastWords = wcLastWords.concat(picks.map(w => w.en)).slice(-30);
+
+  picks.forEach(w => {
+    const c = el("div","card");
+    c.style.boxShadow = "none";
+    c.style.border = "1px solid var(--border)";
+    const wc = el("div","wc-card");
+    wc.innerHTML = "<div class='wc-word'>"+w.en+"</div>" +
+      (w.phon ? "<div class='wc-trans'>"+w.phon+"</div>" : "") +
+      "<div class='wc-fr'>"+w.fr+"</div>";
+    c.appendChild(wc);
+    body.appendChild(c);
+  });
+
+  const btn = el("button","btn accent","🔄 5 nouveaux mots");
+  btn.style.marginTop = ".5rem";
+  btn.addEventListener("click", () => render());
+  body.appendChild(btn);
+
+  card.appendChild(body);
+  main.appendChild(card);
+}
+
+// ---------- RENDER ROUTER ----------
+function render() {
+  renderNav();
+  renderStreakBadge();
+  const main = document.getElementById("mainContent");
+  main.innerHTML = "";
+  if (currentTab === "home") renderHome(main);
+  else if (currentTab === "vocab") renderVocab(main);
+  else if (currentTab === "grammar") renderGrammar(main);
+  else if (currentTab === "phrases") renderPhrases(main);
+  else if (currentTab === "quiz") renderQuiz(main);
+  else if (currentTab === "freeplay") renderFreeplay(main);
+  else if (currentTab === "wc") renderWC(main);
+}
+
+updateStreak();
+render();
+
+</script>
+</body>
+</html>
