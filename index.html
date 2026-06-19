@@ -101,8 +101,11 @@ footer{text-align:center;padding:2rem;color:var(--muted);font-size:12px;}
 <body>
 
 <header>
-  <div class="logo"><span class="flag">🇬🇧</span>English Trainer <em>A2 · niveau intermédiaire</em></div>
-  <div id="streakBadge" class="streak-badge">🔥 0 jours</div>
+  <div class="logo"><span class="flag">🇬🇧</span>English Trainer <em>niveau A2 / B1</em></div>
+  <div style="display:flex;align-items:center;gap:10px;">
+    <div id="levelSwitch" style="display:flex;gap:2px;background:var(--surface2);border-radius:20px;padding:3px;"></div>
+    <div id="streakBadge" class="streak-badge">🔥 0 jours</div>
+  </div>
 </header>
 
 <nav id="navTabs"></nav>
@@ -124,7 +127,13 @@ const THEMES = [
   {id:"shopping", label:"Achats & argent", icon:"🛍️"},
   {id:"health", label:"Santé & corps", icon:"🩺"},
   {id:"weather", label:"Météo & nature", icon:"🌤️"},
-  {id:"feelings", label:"Émotions", icon:"😊"}
+  {id:"feelings", label:"Émotions", icon:"😊"},
+  {id:"opinions", label:"Opinions & débat", icon:"💭"},
+  {id:"environment", label:"Environnement", icon:"🌍"},
+  {id:"tech", label:"Technologie", icon:"💻"},
+  {id:"news", label:"Actualité & société", icon:"📰"},
+  {id:"education", label:"Éducation", icon:"🎓"},
+  {id:"culture", label:"Culture & loisirs", icon:"🎭"}
 ];
 
 // VOCAB: {en, fr, phon, type: noun/verb/adj/adv/phrase, theme}
@@ -317,8 +326,143 @@ const VOCAB = [
   {en:"to love", fr:"aimer (amour)", phon:"/lʌv/", type:"verb", theme:"feelings"},
   {en:"to like", fr:"aimer (apprécier)", phon:"/laɪk/", type:"verb", theme:"feelings"},
   {en:"to hate", fr:"détester", phon:"/heɪt/", type:"verb", theme:"feelings"},
-  {en:"to hope", fr:"espérer", phon:"/həʊp/", type:"verb", theme:"feelings"}
+  {en:"to hope", fr:"espérer", phon:"/həʊp/", type:"verb", theme:"feelings"},
+
+  // ===== B1 ENRICHMENT OF EXISTING THEMES =====
+  {en:"to move in / move out", fr:"emménager / déménager", phon:"/muːv ɪn/", type:"verb", theme:"daily", level:"b1"},
+  {en:"to renovate", fr:"rénover", phon:"/ˈrenəveɪt/", type:"verb", theme:"daily", level:"b1"},
+  {en:"household chores", fr:"tâches ménagères", phon:"/ˈhaʊshəʊld tʃɔːz/", type:"noun", theme:"daily", level:"b1"},
+  {en:"relationship", fr:"relation", phon:"/rɪˈleɪʃnʃɪp/", type:"noun", theme:"family", level:"b1"},
+  {en:"to get along (with)", fr:"bien s'entendre (avec)", phon:"/ɡet əˈlɒŋ/", type:"verb", theme:"family", level:"b1"},
+  {en:"to raise (a child)", fr:"élever (un enfant)", phon:"/reɪz/", type:"verb", theme:"family", level:"b1"},
+  {en:"flavour", fr:"saveur", phon:"/ˈfleɪvə/", type:"noun", theme:"food", level:"b1"},
+  {en:"ingredient", fr:"ingrédient", phon:"/ɪnˈɡriːdiənt/", type:"noun", theme:"food", level:"b1"},
+  {en:"to recommend", fr:"recommander", phon:"/ˌrekəˈmend/", type:"verb", theme:"food", level:"b1"},
+  {en:"destination", fr:"destination", phon:"/ˌdestɪˈneɪʃn/", type:"noun", theme:"travel", level:"b1"},
+  {en:"to get lost", fr:"se perdre", phon:"/ɡet lɒst/", type:"verb", theme:"travel", level:"b1"},
+  {en:"itinerary", fr:"itinéraire", phon:"/aɪˈtɪnərəri/", type:"noun", theme:"travel", level:"b1"},
+  {en:"to negotiate", fr:"négocier", phon:"/nɪˈɡəʊʃieɪt/", type:"verb", theme:"work", level:"b1"},
+  {en:"promotion", fr:"promotion (poste)", phon:"/prəˈməʊʃn/", type:"noun", theme:"work", level:"b1"},
+  {en:"to be in charge of", fr:"être responsable de", phon:"/biː ɪn tʃɑːdʒ əv/", type:"phrase", theme:"work", level:"b1"},
+  {en:"to postpone", fr:"reporter / repousser", phon:"/pəˈspəʊn/", type:"verb", theme:"time", level:"b1"},
+  {en:"eventually", fr:"finalement / à terme", phon:"/ɪˈventʃuəli/", type:"adv", theme:"time", level:"b1"},
+  {en:"to afford", fr:"avoir les moyens de", phon:"/əˈfɔːd/", type:"verb", theme:"shopping", level:"b1"},
+  {en:"refund", fr:"remboursement", phon:"/ˈriːfʌnd/", type:"noun", theme:"shopping", level:"b1"},
+  {en:"to recover", fr:"se rétablir", phon:"/rɪˈkʌvə/", type:"verb", theme:"health", level:"b1"},
+  {en:"symptom", fr:"symptôme", phon:"/ˈsɪmptəm/", type:"noun", theme:"health", level:"b1"},
+  {en:"forecast", fr:"prévisions (météo)", phon:"/ˈfɔːkɑːst/", type:"noun", theme:"weather", level:"b1"},
+  {en:"to overcome", fr:"surmonter", phon:"/ˌəʊvəˈkʌm/", type:"verb", theme:"feelings", level:"b1"},
+  {en:"relieved", fr:"soulagé", phon:"/rɪˈliːvd/", type:"adj", theme:"feelings", level:"b1"},
+  {en:"frustrated", fr:"frustré", phon:"/frʌˈstreɪtɪd/", type:"adj", theme:"feelings", level:"b1"},
+
+  // ===== B1 NEW THEMES =====
+  // OPINIONS & DEBATE
+  {en:"to agree", fr:"être d'accord", phon:"/əˈɡriː/", type:"verb", theme:"opinions", level:"b1"},
+  {en:"to disagree", fr:"être en désaccord", phon:"/ˌdɪsəˈɡriː/", type:"verb", theme:"opinions", level:"b1"},
+  {en:"to argue", fr:"argumenter / se disputer", phon:"/ˈɑːɡjuː/", type:"verb", theme:"opinions", level:"b1"},
+  {en:"to convince", fr:"convaincre", phon:"/kənˈvɪns/", type:"verb", theme:"opinions", level:"b1"},
+  {en:"to point out", fr:"souligner / faire remarquer", phon:"/pɔɪnt aʊt/", type:"verb", theme:"opinions", level:"b1"},
+  {en:"to assume", fr:"supposer", phon:"/əˈsjuːm/", type:"verb", theme:"opinions", level:"b1"},
+  {en:"opinion", fr:"opinion", phon:"/əˈpɪnjən/", type:"noun", theme:"opinions", level:"b1"},
+  {en:"point of view", fr:"point de vue", phon:"/pɔɪnt əv vjuː/", type:"noun", theme:"opinions", level:"b1"},
+  {en:"argument", fr:"argument", phon:"/ˈɑːɡjumənt/", type:"noun", theme:"opinions", level:"b1"},
+  {en:"advantage", fr:"avantage", phon:"/ədˈvɑːntɪdʒ/", type:"noun", theme:"opinions", level:"b1"},
+  {en:"disadvantage", fr:"inconvénient", phon:"/ˌdɪsədˈvɑːntɪdʒ/", type:"noun", theme:"opinions", level:"b1"},
+  {en:"in my opinion", fr:"à mon avis", phon:"", type:"phrase", theme:"opinions", level:"b1"},
+  {en:"on the other hand", fr:"d'autre part / par contre", phon:"", type:"phrase", theme:"opinions", level:"b1"},
+  {en:"I'm afraid I disagree", fr:"Je crains de ne pas être d'accord", phon:"", type:"phrase", theme:"opinions", level:"b1"},
+  {en:"that's a good point", fr:"c'est un bon argument", phon:"", type:"phrase", theme:"opinions", level:"b1"},
+  {en:"convinced", fr:"convaincu", phon:"/kənˈvɪnst/", type:"adj", theme:"opinions", level:"b1"},
+  {en:"controversial", fr:"controversé", phon:"/ˌkɒntrəˈvɜːʃl/", type:"adj", theme:"opinions", level:"b1"},
+  {en:"biased", fr:"partial / biaisé", phon:"/ˈbaɪəst/", type:"adj", theme:"opinions", level:"b1"},
+  {en:"objective", fr:"objectif", phon:"/əbˈdʒektɪv/", type:"adj", theme:"opinions", level:"b1"},
+
+  // ENVIRONMENT
+  {en:"climate change", fr:"changement climatique", phon:"/ˈklaɪmət tʃeɪndʒ/", type:"noun", theme:"environment", level:"b1"},
+  {en:"pollution", fr:"pollution", phon:"/pəˈluːʃn/", type:"noun", theme:"environment", level:"b1"},
+  {en:"recycling", fr:"recyclage", phon:"/riːˈsaɪklɪŋ/", type:"noun", theme:"environment", level:"b1"},
+  {en:"waste", fr:"déchets", phon:"/weɪst/", type:"noun", theme:"environment", level:"b1"},
+  {en:"renewable energy", fr:"énergie renouvelable", phon:"/rɪˈnjuːəbl ˈenədʒi/", type:"noun", theme:"environment", level:"b1"},
+  {en:"resources", fr:"ressources", phon:"/rɪˈzɔːsɪz/", type:"noun", theme:"environment", level:"b1"},
+  {en:"forest", fr:"forêt", phon:"/ˈfɒrɪst/", type:"noun", theme:"environment", level:"b1"},
+  {en:"wildlife", fr:"faune sauvage", phon:"/ˈwaɪldlaɪf/", type:"noun", theme:"environment", level:"b1"},
+  {en:"to pollute", fr:"polluer", phon:"/pəˈluːt/", type:"verb", theme:"environment", level:"b1"},
+  {en:"to protect", fr:"protéger", phon:"/prəˈtekt/", type:"verb", theme:"environment", level:"b1"},
+  {en:"to reduce", fr:"réduire", phon:"/rɪˈdjuːs/", type:"verb", theme:"environment", level:"b1"},
+  {en:"to recycle", fr:"recycler", phon:"/riːˈsaɪkl/", type:"verb", theme:"environment", level:"b1"},
+  {en:"to waste", fr:"gaspiller", phon:"/weɪst/", type:"verb", theme:"environment", level:"b1"},
+  {en:"to run out of", fr:"manquer de / épuiser", phon:"/rʌn aʊt əv/", type:"verb", theme:"environment", level:"b1"},
+  {en:"sustainable", fr:"durable", phon:"/səˈsteɪnəbl/", type:"adj", theme:"environment", level:"b1"},
+  {en:"endangered", fr:"en voie de disparition", phon:"/ɪnˈdeɪndʒəd/", type:"adj", theme:"environment", level:"b1"},
+  {en:"eco-friendly", fr:"écologique", phon:"/ˈiːkəʊ frendli/", type:"adj", theme:"environment", level:"b1"},
+
+  // TECHNOLOGY
+  {en:"device", fr:"appareil", phon:"/dɪˈvaɪs/", type:"noun", theme:"tech", level:"b1"},
+  {en:"software", fr:"logiciel", phon:"/ˈsɒftweə/", type:"noun", theme:"tech", level:"b1"},
+  {en:"network", fr:"réseau", phon:"/ˈnetwɜːk/", type:"noun", theme:"tech", level:"b1"},
+  {en:"data", fr:"données", phon:"/ˈdeɪtə/", type:"noun", theme:"tech", level:"b1"},
+  {en:"password", fr:"mot de passe", phon:"/ˈpɑːswɜːd/", type:"noun", theme:"tech", level:"b1"},
+  {en:"screen", fr:"écran", phon:"/skriːn/", type:"noun", theme:"tech", level:"b1"},
+  {en:"file", fr:"fichier", phon:"/faɪl/", type:"noun", theme:"tech", level:"b1"},
+  {en:"app", fr:"application", phon:"/æp/", type:"noun", theme:"tech", level:"b1"},
+  {en:"to download", fr:"télécharger", phon:"/ˌdaʊnˈləʊd/", type:"verb", theme:"tech", level:"b1"},
+  {en:"to upload", fr:"mettre en ligne", phon:"/ˌʌpˈləʊd/", type:"verb", theme:"tech", level:"b1"},
+  {en:"to update", fr:"mettre à jour", phon:"/ˌʌpˈdeɪt/", type:"verb", theme:"tech", level:"b1"},
+  {en:"to connect", fr:"connecter", phon:"/kəˈnekt/", type:"verb", theme:"tech", level:"b1"},
+  {en:"to crash", fr:"planter (système)", phon:"/kræʃ/", type:"verb", theme:"tech", level:"b1"},
+  {en:"to back up", fr:"sauvegarder", phon:"/bæk ʌp/", type:"verb", theme:"tech", level:"b1"},
+  {en:"reliable", fr:"fiable", phon:"/rɪˈlaɪəbl/", type:"adj", theme:"tech", level:"b1"},
+  {en:"outdated", fr:"obsolète", phon:"/aʊtˈdeɪtɪd/", type:"adj", theme:"tech", level:"b1"},
+  {en:"user-friendly", fr:"facile d'utilisation", phon:"/ˈjuːzə frendli/", type:"adj", theme:"tech", level:"b1"},
+
+  // NEWS & SOCIETY
+  {en:"headline", fr:"titre (de presse)", phon:"/ˈhedlaɪn/", type:"noun", theme:"news", level:"b1"},
+  {en:"newspaper", fr:"journal", phon:"/ˈnjuːzpeɪpə/", type:"noun", theme:"news", level:"b1"},
+  {en:"government", fr:"gouvernement", phon:"/ˈɡʌvənmənt/", type:"noun", theme:"news", level:"b1"},
+  {en:"election", fr:"élection", phon:"/ɪˈlekʃn/", type:"noun", theme:"news", level:"b1"},
+  {en:"law", fr:"loi", phon:"/lɔː/", type:"noun", theme:"news", level:"b1"},
+  {en:"economy", fr:"économie", phon:"/ɪˈkɒnəmi/", type:"noun", theme:"news", level:"b1"},
+  {en:"unemployment", fr:"chômage", phon:"/ˌʌnɪmˈplɔɪmənt/", type:"noun", theme:"news", level:"b1"},
+  {en:"crisis", fr:"crise", phon:"/ˈkraɪsɪs/", type:"noun", theme:"news", level:"b1"},
+  {en:"to announce", fr:"annoncer", phon:"/əˈnaʊns/", type:"verb", theme:"news", level:"b1"},
+  {en:"to vote", fr:"voter", phon:"/vəʊt/", type:"verb", theme:"news", level:"b1"},
+  {en:"to protest", fr:"protester", phon:"/prəˈtest/", type:"verb", theme:"news", level:"b1"},
+  {en:"to increase", fr:"augmenter", phon:"/ɪnˈkriːs/", type:"verb", theme:"news", level:"b1"},
+  {en:"to decrease", fr:"diminuer", phon:"/dɪˈkriːs/", type:"verb", theme:"news", level:"b1"},
+  {en:"widespread", fr:"généralisé", phon:"/ˈwaɪdspred/", type:"adj", theme:"news", level:"b1"},
+  {en:"significant", fr:"significatif", phon:"/sɪɡˈnɪfɪkənt/", type:"adj", theme:"news", level:"b1"},
+
+  // EDUCATION
+  {en:"degree", fr:"diplôme universitaire", phon:"/dɪˈɡriː/", type:"noun", theme:"education", level:"b1"},
+  {en:"university", fr:"université", phon:"/ˌjuːnɪˈvɜːsəti/", type:"noun", theme:"education", level:"b1"},
+  {en:"course", fr:"cours / formation", phon:"/kɔːs/", type:"noun", theme:"education", level:"b1"},
+  {en:"exam", fr:"examen", phon:"/ɪɡˈzæm/", type:"noun", theme:"education", level:"b1"},
+  {en:"skill", fr:"compétence", phon:"/skɪl/", type:"noun", theme:"education", level:"b1"},
+  {en:"knowledge", fr:"connaissance", phon:"/ˈnɒlɪdʒ/", type:"noun", theme:"education", level:"b1"},
+  {en:"to study", fr:"étudier", phon:"/ˈstʌdi/", type:"verb", theme:"education", level:"b1"},
+  {en:"to teach", fr:"enseigner", phon:"/tiːtʃ/", type:"verb", theme:"education", level:"b1"},
+  {en:"to learn", fr:"apprendre", phon:"/lɜːn/", type:"verb", theme:"education", level:"b1"},
+  {en:"to pass an exam", fr:"réussir un examen", phon:"/pɑːs ən ɪɡˈzæm/", type:"verb", theme:"education", level:"b1"},
+  {en:"to fail", fr:"échouer", phon:"/feɪl/", type:"verb", theme:"education", level:"b1"},
+  {en:"to improve", fr:"améliorer / s'améliorer", phon:"/ɪmˈpruːv/", type:"verb", theme:"education", level:"b1"},
+
+  // CULTURE & LEISURE
+  {en:"exhibition", fr:"exposition", phon:"/ˌeksɪˈbɪʃn/", type:"noun", theme:"culture", level:"b1"},
+  {en:"play (theatre)", fr:"pièce de théâtre", phon:"/pleɪ/", type:"noun", theme:"culture", level:"b1"},
+  {en:"novel", fr:"roman", phon:"/ˈnɒvl/", type:"noun", theme:"culture", level:"b1"},
+  {en:"author", fr:"auteur", phon:"/ˈɔːθə/", type:"noun", theme:"culture", level:"b1"},
+  {en:"audience", fr:"public", phon:"/ˈɔːdiəns/", type:"noun", theme:"culture", level:"b1"},
+  {en:"hobby", fr:"passe-temps", phon:"/ˈhɒbi/", type:"noun", theme:"culture", level:"b1"},
+  {en:"to entertain", fr:"divertir", phon:"/ˌentəˈteɪn/", type:"verb", theme:"culture", level:"b1"},
+  {en:"to perform", fr:"jouer / se produire", phon:"/pəˈfɔːm/", type:"verb", theme:"culture", level:"b1"},
+  {en:"to release (a film/album)", fr:"sortir (un film/album)", phon:"/rɪˈliːs/", type:"verb", theme:"culture", level:"b1"},
+  {en:"entertaining", fr:"divertissant", phon:"/ˌentəˈteɪnɪŋ/", type:"adj", theme:"culture", level:"b1"},
+  {en:"fascinating", fr:"fascinant", phon:"/ˈfæsɪneɪtɪŋ/", type:"adj", theme:"culture", level:"b1"},
+  {en:"boring", fr:"ennuyeux", phon:"/ˈbɔːrɪŋ/", type:"adj", theme:"culture", level:"b1"}
 ];
+
+// Tag all entries without an explicit level as A2 (original content)
+VOCAB.forEach(w => { if (!w.level) w.level = "a2"; });
 
 // GRAMMAR A2 topics
 const GRAMMAR = [
@@ -410,6 +554,95 @@ const GRAMMAR = [
     ]
   }
 ];
+GRAMMAR.forEach(g => { if (!g.level) g.level = "a2"; });
+
+// GRAMMAR B1 topics
+const GRAMMAR_B1 = [
+  {
+    title:"Conditionnel type 1 (réel)",
+    note:"Pour une condition réaliste/possible dans le futur. If + present simple, will + verbe.",
+    level:"b1",
+    rows:[
+      ["forme","If + present, will + base","If it rains, I will stay home."],
+      ["négatif","If + present, won't + base","If you don't hurry, you won't catch the train."],
+      ["inversé","will + base + if + present","I will help you if you ask."]
+    ]
+  },
+  {
+    title:"Conditionnel type 2 (hypothétique)",
+    note:"Pour une situation imaginaire ou irréaliste dans le présent/futur. If + past simple, would + base.",
+    level:"b1",
+    rows:[
+      ["forme","If + past simple, would + base","If I had more time, I would travel more."],
+      ["avec were","If I were you...","If I were you, I would accept the offer."],
+      ["négatif","would not / wouldn't","I wouldn't do that if I were you."]
+    ]
+  },
+  {
+    title:"Voix passive (Passive voice)",
+    note:"Quand l'action compte plus que celui qui la fait. be + participe passé.",
+    level:"b1",
+    rows:[
+      ["présent","is/are + participe passé","The product is made in France."],
+      ["passé","was/were + participe passé","The house was built in 1990."],
+      ["futur","will be + participe passé","The report will be sent tomorrow."]
+    ]
+  },
+  {
+    title:"Discours indirect (Reported speech)",
+    note:"Pour rapporter ce que quelqu'un a dit. Les temps reculent généralement d'un niveau dans le passé.",
+    level:"b1",
+    rows:[
+      ["présent → passé","'I work here' → He said he worked here.","direct → indirect"],
+      ["will → would","'I will call' → She said she would call.","direct → indirect"],
+      ["question indirecte","'Where do you live?' → He asked where I lived.","ordre sujet-verbe normal"]
+    ]
+  },
+  {
+    title:"Present Perfect Continuous",
+    note:"Pour une action commencée dans le passé et qui continue, en insistant sur la durée. have/has been + verbe-ing.",
+    level:"b1",
+    rows:[
+      ["forme","have/has been + verbe-ing","I have been working here for 3 years."],
+      ["avec for/since","for + durée, since + point de départ","She has been studying since 9am."],
+      ["négatif","haven't/hasn't been + verbe-ing","They haven't been waiting long."]
+    ]
+  },
+  {
+    title:"Used to / Would (habitudes passées)",
+    note:"Pour parler d'habitudes ou états passés qui n'existent plus.",
+    level:"b1",
+    rows:[
+      ["used to","used to + base","I used to live in London."],
+      ["négatif","didn't use to","He didn't use to like coffee."],
+      ["nuance","used to = état ou habitude / would = habitude répétée seulement","We used to go there every summer."]
+    ]
+  },
+  {
+    title:"Propositions relatives (Relative clauses)",
+    note:"who/which/that/where/whose pour ajouter de l'information sur un nom.",
+    level:"b1",
+    rows:[
+      ["personnes","who / that","The man who called is my boss."],
+      ["choses","which / that","The book which I read was great."],
+      ["lieu","where","The city where I was born is small."],
+      ["possession","whose","The woman whose car was stolen called the police."]
+    ]
+  },
+  {
+    title:"Phrasal verbs courants",
+    note:"Verbe + particule(s) qui change le sens. Très fréquents en anglais courant B1.",
+    level:"b1",
+    rows:[
+      ["give up","abandonner","Don't give up on your goals."],
+      ["look forward to","attendre avec impatience","I'm looking forward to the holidays."],
+      ["find out","découvrir","I found out the truth yesterday."],
+      ["put off","reporter","We put off the meeting until Friday."],
+      ["get over","surmonter / se remettre de","It took her months to get over it."]
+    ]
+  }
+];
+GRAMMAR.push.apply(GRAMMAR, GRAMMAR_B1);
 
 // PHRASES for conversation practice
 const PHRASES = [
@@ -434,6 +667,27 @@ const PHRASES = [
   {en:"Can I have the bill, please?", fr:"Puis-je avoir l'addition, s'il vous plaît ?"},
   {en:"What do you do for a living?", fr:"Que faites-vous dans la vie ?"}
 ];
+PHRASES.forEach(p => { if (!p.level) p.level = "a2"; });
+
+// PHRASES B1
+const PHRASES_B1 = [
+  {en:"It depends on the situation.", fr:"Ça dépend de la situation.", level:"b1"},
+  {en:"I see what you mean, but...", fr:"Je vois ce que tu veux dire, mais...", level:"b1"},
+  {en:"As far as I know,...", fr:"Pour autant que je sache,...", level:"b1"},
+  {en:"To be honest,...", fr:"Pour être honnête,...", level:"b1"},
+  {en:"It's worth considering.", fr:"Ça vaut le coup d'y réfléchir.", level:"b1"},
+  {en:"I wouldn't say that.", fr:"Je ne dirais pas ça.", level:"b1"},
+  {en:"That makes sense.", fr:"Ça a du sens / c'est logique.", level:"b1"},
+  {en:"I'm not entirely sure, but I think...", fr:"Je ne suis pas totalement sûr, mais je pense...", level:"b1"},
+  {en:"What's your take on this?", fr:"Quel est ton avis sur la question ?", level:"b1"},
+  {en:"It could go either way.", fr:"Ça pourrait aller dans les deux sens.", level:"b1"},
+  {en:"I'd rather not, if that's okay.", fr:"Je préférerais éviter, si c'est possible.", level:"b1"},
+  {en:"Could you elaborate on that?", fr:"Pourriez-vous développer ce point ?", level:"b1"},
+  {en:"That's beside the point.", fr:"Ce n'est pas le sujet / ça n'a pas de rapport.", level:"b1"},
+  {en:"Let's agree to disagree.", fr:"Restons-en au fait qu'on n'est pas d'accord.", level:"b1"},
+  {en:"It's a matter of perspective.", fr:"C'est une question de point de vue.", level:"b1"}
+];
+PHRASES.push.apply(PHRASES, PHRASES_B1);
 
 
 // ===================== APP LOGIC =====================
@@ -445,16 +699,41 @@ function loadState() {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) return JSON.parse(raw);
   } catch(e) {}
-  return { mistakes:{}, seen:{}, lastDay:null, streak:0, totalQuizzes:0, history:[] };
+  return { mistakes:{}, seen:{}, lastDay:null, streak:0, totalQuizzes:0, history:[], level:"a2" };
 }
 function saveState() {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(STATE)); } catch(e) {}
 }
 
 let STATE = loadState();
+if (!STATE.level) STATE.level = "a2";
 let currentTab = "home";
 let currentTheme = "all";
 let quizState = null;
+
+const LEVELS = [
+  {id:"a2", label:"A2"},
+  {id:"b1", label:"B1"},
+  {id:"all", label:"A2 + B1"}
+];
+
+function getVocabPool() {
+  if (STATE.level === "all") return VOCAB;
+  return VOCAB.filter(w => w.level === STATE.level);
+}
+function getGrammarPool() {
+  if (STATE.level === "all") return GRAMMAR;
+  return GRAMMAR.filter(g => g.level === STATE.level);
+}
+function getPhrasesPool() {
+  if (STATE.level === "all") return PHRASES;
+  return PHRASES.filter(p => p.level === STATE.level);
+}
+function getThemesPool() {
+  const pool = getVocabPool();
+  const themeIds = new Set(pool.map(w => w.theme));
+  return THEMES.filter(t => themeIds.has(t.id));
+}
 
 const TABS = [
   {id:"home", label:"Accueil", icon:"🏠"},
@@ -490,6 +769,36 @@ function renderStreakBadge() {
   document.getElementById("streakBadge").textContent = "🔥 " + (STATE.streak||0) + " jours";
 }
 
+function renderLevelSwitch() {
+  const wrap = document.getElementById("levelSwitch");
+  wrap.innerHTML = "";
+  LEVELS.forEach(lv => {
+    const b = document.createElement("div");
+    b.textContent = lv.label;
+    b.style.padding = "5px 12px";
+    b.style.fontSize = "12px";
+    b.style.fontWeight = "600";
+    b.style.borderRadius = "16px";
+    b.style.cursor = "pointer";
+    b.style.transition = "all .15s";
+    if (STATE.level === lv.id) {
+      b.style.background = "var(--blue)";
+      b.style.color = "#fff";
+    } else {
+      b.style.color = "var(--muted)";
+    }
+    b.addEventListener("click", () => {
+      if (STATE.level === lv.id) return;
+      STATE.level = lv.id;
+      currentTheme = "all";
+      quizState = null;
+      saveState();
+      render();
+    });
+    wrap.appendChild(b);
+  });
+}
+
 function renderNav() {
   const nav = document.getElementById("navTabs");
   nav.innerHTML = "";
@@ -516,7 +825,7 @@ function renderHome(main) {
   card.appendChild(header);
   const body = el("div","card-body");
   const grid = el("div","grid grid-4");
-  const totalWords = VOCAB.length;
+  const totalWords = getVocabPool().length;
   const seenCount = Object.keys(STATE.seen||{}).length;
   const mistakeCount = Object.keys(STATE.mistakes||{}).length;
   grid.appendChild(el("div","kpi","<div class='num'>"+totalWords+"</div><div class='lbl'>Mots dispo</div>"));
@@ -554,8 +863,11 @@ function renderHome(main) {
 
 // ---------- VOCAB ----------
 function renderVocab(main) {
+  const pool = getVocabPool();
+  const themesPool = getThemesPool();
   const card = el("div","card");
-  card.appendChild(el("div","card-header","<h2>Vocabulaire</h2><div class='sub'>"+VOCAB.length+" mots A2</div>"));
+  const levelLabel = STATE.level === "all" ? "A2+B1" : STATE.level.toUpperCase();
+  card.appendChild(el("div","card-header","<h2>Vocabulaire</h2><div class='sub'>"+pool.length+" mots "+levelLabel+"</div>"));
   const body = el("div","card-body");
 
   const search = el("input","");
@@ -574,7 +886,7 @@ function renderVocab(main) {
   allPill.addEventListener("click", () => { currentTheme="all"; render(); });
   pillRow.appendChild(allPill);
 
-  THEMES.forEach(th => {
+  themesPool.forEach(th => {
     const p = el("div","theme-pill" + (currentTheme===th.id ? " active":""), th.icon+" "+th.label);
     p.addEventListener("click", () => { currentTheme = th.id; render(); });
     pillRow.appendChild(p);
@@ -590,7 +902,7 @@ function renderVocab(main) {
 
   function renderList(filterText) {
     listBody.innerHTML = "";
-    let items = VOCAB.filter(w => currentTheme === "all" || w.theme === currentTheme);
+    let items = pool.filter(w => currentTheme === "all" || w.theme === currentTheme);
     if (filterText) {
       const f = filterText.toLowerCase();
       items = items.filter(w => w.en.toLowerCase().includes(f) || w.fr.toLowerCase().includes(f));
@@ -622,10 +934,12 @@ function renderVocab(main) {
 
 // ---------- GRAMMAR ----------
 function renderGrammar(main) {
+  const gramPool = getGrammarPool();
   const card = el("div","card");
-  card.appendChild(el("div","card-header","<h2>Grammaire A2</h2><div class='sub'>"+GRAMMAR.length+" points clés</div>"));
+  const levelLabel = STATE.level === "all" ? "A2+B1" : STATE.level.toUpperCase();
+  card.appendChild(el("div","card-header","<h2>Grammaire "+levelLabel+"</h2><div class='sub'>"+gramPool.length+" points clés</div>"));
   const body = el("div","card-body");
-  GRAMMAR.forEach(g => {
+  gramPool.forEach(g => {
     const block = el("div","gram-block");
     block.appendChild(el("h3","",g.title));
     block.appendChild(el("div","note",g.note));
@@ -647,13 +961,14 @@ function renderGrammar(main) {
 
 // ---------- PHRASES ----------
 function renderPhrases(main) {
+  const phrasesPool = getPhrasesPool();
   const card = el("div","card");
   card.appendChild(el("div","card-header","<h2>Phrases utiles</h2><div class='sub'>Pour les conversations courantes</div>"));
   const body = el("div","card-body");
   const listWrap = el("div","card");
   listWrap.style.boxShadow = "none";
   listWrap.style.border = "1px solid var(--border)";
-  PHRASES.forEach(p => {
+  phrasesPool.forEach(p => {
     const row = el("div","word-row");
     row.innerHTML = "<div><span class='word-en'>"+p.en+"</span><br><span class='word-fr'>"+p.fr+"</span></div>";
     listWrap.appendChild(row);
@@ -665,20 +980,21 @@ function renderPhrases(main) {
 
 // ---------- QUIZ (spaced repetition) ----------
 function pickQuizWords(n) {
+  const vocabPool = getVocabPool();
   const mistakeWords = Object.keys(STATE.mistakes||{});
   const dayCount = STATE.totalQuizzes||0;
   let pool = [];
 
   // From day 4: recycle mistakes. From day 10: prioritize weak items.
   if (dayCount >= 3 && mistakeWords.length > 0) {
-    const weak = VOCAB.filter(w => mistakeWords.includes(w.en));
+    const weak = vocabPool.filter(w => mistakeWords.includes(w.en));
     const weight = dayCount >= 9 ? 0.6 : 0.3;
     const weakCount = Math.min(weak.length, Math.round(n * weight));
     pool = pool.concat(shuffle(weak).slice(0, weakCount));
   }
   const remaining = n - pool.length;
   const usedEn = pool.map(w => w.en);
-  const fresh = shuffle(VOCAB.filter(w => !usedEn.includes(w.en) && w.phon !== undefined));
+  const fresh = shuffle(vocabPool.filter(w => !usedEn.includes(w.en) && w.phon !== undefined));
   pool = pool.concat(fresh.slice(0, remaining));
   return shuffle(pool).slice(0, n);
 }
@@ -693,10 +1009,11 @@ function shuffle(arr) {
 }
 
 function makeQuizQuestion(word) {
+  const vocabPool = getVocabPool();
   const direction = Math.random() < 0.5 ? "en-fr" : "fr-en";
   const correct = direction === "en-fr" ? word.fr : word.en;
-  let distractors = shuffle(VOCAB.filter(w => w.en !== word.en && w.type === word.type));
-  if (distractors.length < 3) distractors = shuffle(VOCAB.filter(w => w.en !== word.en));
+  let distractors = shuffle(vocabPool.filter(w => w.en !== word.en && w.type === word.type));
+  if (distractors.length < 3) distractors = shuffle(vocabPool.filter(w => w.en !== word.en));
   const wrongOpts = distractors.slice(0,3).map(w => direction === "en-fr" ? w.fr : w.en);
   const options = shuffle([correct].concat(wrongOpts));
   return {
@@ -793,6 +1110,8 @@ function handleAnswer(btnEl, chosen, q, optsWrap, body) {
 
 // ---------- FREE PLAY ----------
 function renderFreeplay(main) {
+  const vocabPool = getVocabPool();
+  const themesPool = getThemesPool();
   const card = el("div","card");
   card.appendChild(el("div","card-header","<h2>Entraînement libre</h2><div class='sub'>Autant de questions que tu veux, par thème</div>"));
   const body = el("div","card-body");
@@ -805,7 +1124,7 @@ function renderFreeplay(main) {
   const allPill = el("div","theme-pill" + (currentTheme==="all" ? " active":""), "🗂️ Tous");
   allPill.addEventListener("click", () => { currentTheme="all"; quizState=null; render(); });
   pillRow.appendChild(allPill);
-  THEMES.forEach(th => {
+  themesPool.forEach(th => {
     const p = el("div","theme-pill" + (currentTheme===th.id ? " active":""), th.icon+" "+th.label);
     p.addEventListener("click", () => { currentTheme = th.id; quizState=null; render(); });
     pillRow.appendChild(p);
@@ -813,7 +1132,7 @@ function renderFreeplay(main) {
   body.appendChild(pillRow);
 
   if (!quizState || quizState.mode !== "freeplay") {
-    const pool = VOCAB.filter(w => currentTheme === "all" || w.theme === currentTheme);
+    const pool = vocabPool.filter(w => currentTheme === "all" || w.theme === currentTheme);
     if (pool.length < 4) {
       body.appendChild(el("div","empty-state","Pas assez de mots dans ce thème."));
       card.appendChild(body);
@@ -871,7 +1190,7 @@ function handleFreeplayAnswer(btnEl, chosen, optsWrap, body) {
   const nextBtn = el("button","btn","Suivant →");
   nextBtn.style.marginTop = "1rem";
   nextBtn.addEventListener("click", () => {
-    const pool = VOCAB.filter(w => currentTheme === "all" || w.theme === currentTheme);
+    const pool = getVocabPool().filter(w => currentTheme === "all" || w.theme === currentTheme);
     quizState.q = makeQuizQuestion(shuffle(pool)[0]);
     quizState.answered = false;
     render();
@@ -882,12 +1201,13 @@ function handleFreeplayAnswer(btnEl, chosen, optsWrap, body) {
 // ---------- WC MODE ----------
 let wcLastWords = [];
 function renderWC(main) {
+  const vocabPool = getVocabPool();
   const card = el("div","card");
   card.appendChild(el("div","card-header","<h2>Mode WC 🚽</h2><div class='sub'>5 mots éclair, sans prise de tête</div>"));
   const body = el("div","card-body");
 
-  let pool = VOCAB.filter(w => !wcLastWords.includes(w.en));
-  if (pool.length < 5) { wcLastWords = []; pool = VOCAB.slice(); }
+  let pool = vocabPool.filter(w => !wcLastWords.includes(w.en));
+  if (pool.length < 5) { wcLastWords = []; pool = vocabPool.slice(); }
   const picks = shuffle(pool).slice(0,5);
   wcLastWords = wcLastWords.concat(picks.map(w => w.en)).slice(-30);
 
@@ -916,6 +1236,7 @@ function renderWC(main) {
 function render() {
   renderNav();
   renderStreakBadge();
+  renderLevelSwitch();
   const main = document.getElementById("mainContent");
   main.innerHTML = "";
   if (currentTab === "home") renderHome(main);
